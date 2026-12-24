@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
+import { motion } from 'motion/react'
 import type { Onboarding } from './localAuth'
 
 const environments = ['Gym', 'Home', 'Both'] as const

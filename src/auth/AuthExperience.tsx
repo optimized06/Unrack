@@ -1,5 +1,6 @@
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { auth, applyOnboarding, importGuestData, type LocalProfile, type Onboarding } from './localAuth'
 import { db, seedPrograms, type TrainingGoal } from '../data/db'
 import { AthleteAvatar } from '../components/AthleteAvatar'
