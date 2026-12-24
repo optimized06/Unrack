@@ -1,5 +1,6 @@
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import type { PosterData } from './posterData'
 import { dimensions, renderPoster, type PosterOptions } from './posterRenderer'
 

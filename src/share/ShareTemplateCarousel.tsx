@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
+import { motion } from 'motion/react'
 import { templates, type PosterTemplate } from './posterRenderer'
 
 export function ShareTemplateCarousel({ value, onChange }: { value:PosterTemplate; onChange:(value:PosterTemplate)=>void }) {
