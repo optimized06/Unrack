@@ -1,3 +1,4 @@
+import { useAppReducedMotion } from '../motionPreference'
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { exerciseMediaIdFor, exerciseMediaRegistry, type ExerciseMediaKind } from '../data/exerciseMedia'
@@ -15,16 +16,17 @@ export function ExerciseAnimation({ exerciseId, name = 'Exercise', detail = fals
   const local = localExerciseMedia[resolvedId] ?? (catalogId ? localExerciseMedia[catalogId] : undefined) ?? (name === 'Dumbbell Curl' || name === 'Dumbbell Bicep Curl' ? localExerciseMedia['dumbbell-curl'] : undefined)
   const [playing, setPlaying] = useState(true)
   const [speed, setSpeed] = useState(1)
-  const [reducedMotion, setReducedMotion] = useState(false); const [isVisible, setIsVisible] = useState(true)
+  const reducedMotion = useAppReducedMotion(); const [isVisible, setIsVisible] = useState(true)
   const [revision, setRevision] = useState(0)
   const [failedMedia, setFailedMedia] = useState<string | null>(null)
+  const [failedAnimation, setFailedAnimation] = useState<string | null>(null)
   const root = useRef<HTMLDivElement>(null)
-  useEffect(() => { const query = window.matchMedia('(prefers-reduced-motion: reduce)'); const update = () => setReducedMotion(query.matches); update(); query.addEventListener('change', update); return () => query.removeEventListener('change', update) }, [])
   useEffect(() => { const node = root.current; if (!node || !('IntersectionObserver' in window)) return; const observer = new IntersectionObserver(entries => setIsVisible(entries[0]?.isIntersecting ?? true), { threshold: .05 }); observer.observe(node); return () => observer.disconnect() }, [])
+  const showAnimation = playing && isVisible && !reducedMotion && failedAnimation !== resolvedId
   if (local && failedMedia !== resolvedId) return <div ref={root} className={detail ? 'exercise-media exercise-media-detail exercise-animation local-exercise-media' : 'exercise-media exercise-animation local-exercise-media'} data-exercise-id={exerciseId ?? resolvedId}>
-    <img key={revision} src={detail && playing && isVisible && !reducedMotion ? local.animation : local.thumbnail} onError={() => setFailedMedia(resolvedId)} alt={`${name} demonstration`} loading="lazy" width="180" height="180" />
+    <img key={String(revision) + String(showAnimation)} src={showAnimation ? local.animation : local.thumbnail} onError={() => { if (showAnimation) setFailedAnimation(resolvedId); else setFailedMedia(resolvedId) }} alt={`${name} demonstration`} loading="lazy" width="180" height="180" />
     <div className="media-caption"><span>{detail ? 'LOCAL EXERCISE DEMO' : 'EXERCISE PREVIEW'}</span><strong>{primaryMuscle.toUpperCase()}</strong></div>
-    {detail && <><div className="animation-controls" role="group" aria-label="Animation controls"><button onClick={() => setPlaying(value => !value)} aria-label={playing ? 'Pause demonstration' : 'Play demonstration'}>{playing ? <Pause size={15}/> : <Play size={15}/>}</button><button onClick={() => { setRevision(value => value + 1); setPlaying(true) }} aria-label="Replay demonstration"><RotateCcw size={15}/></button></div><small className="media-attribution">© Gym visual — <a href="https://gymvisual.com/" target="_blank" rel="noreferrer">gymvisual.com</a></small></>}
+    {detail && <><div className="animation-controls" role="group" aria-label="Animation controls"><button onClick={() => setPlaying(value => !value)} aria-label={playing ? 'Pause demonstration' : 'Play demonstration'}>{playing ? <Pause size={15}/> : <Play size={15}/>}</button><button onClick={() => { setRevision(value => value + 1); setFailedAnimation(null); setPlaying(true) }} aria-label="Replay demonstration"><RotateCcw size={15}/></button></div><small className="media-attribution">© Gym visual — <a href="https://gymvisual.com/" target="_blank" rel="noreferrer">gymvisual.com</a></small></>}
   </div>
   if (!definition) return <div className={detail ? 'exercise-media exercise-media-detail exercise-media-fallback' : 'exercise-media exercise-media-fallback'}><span className="media-fallback-mark" aria-hidden="true">{primaryMuscle.slice(0, 2).toUpperCase()}</span><strong>{primaryMuscle}</strong><small>Exercise media unavailable</small></div>
   const animationClass = playing && isVisible && !reducedMotion ? `exercise-motion exercise-motion-${definition.kind}` : ''

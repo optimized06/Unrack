@@ -1,4 +1,5 @@
-import { AnimatePresence, motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
+import { AnimatePresence, motion, type HTMLMotionProps } from 'motion/react'
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { motionTokens } from './motion'
 

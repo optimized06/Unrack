@@ -74,6 +74,4 @@ html[data-theme="light"] .ring-track { stroke:var(--color-border) }
 @media (max-width:480px) { .library-collections > div { grid-template-columns:1fr } }
 /* Collectibles retain their printed ink and category paper in either appearance. */
 .rep-ticket { color-scheme:light }
-@media (prefers-reduced-motion:reduce) {
-  .theme-transition::view-transition-old(root),.theme-transition::view-transition-new(root) { animation:none }
-}
+:where(:root[data-motion="reduced"]) .theme-transition::view-transition-old(root),:where(:root[data-motion="reduced"]) .theme-transition::view-transition-new(root) { animation:none }

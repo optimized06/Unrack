@@ -1,6 +1,7 @@
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { AppNavigation } from '../components/AppNavigation'
 import { ExerciseMedia } from '../components/ExerciseMedia'
 import { db, seedExercises, type Exercise } from '../data/db'

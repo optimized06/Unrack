@@ -1,5 +1,6 @@
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
 import { useEffect, useRef } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Share2, X } from 'lucide-react'
 import { AchievementArtwork, type Achievement } from '../data/achievementRegistry'
 

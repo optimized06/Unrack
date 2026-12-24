@@ -1,5 +1,6 @@
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
 import { useState } from 'react'
-import { motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { motion, useMotionValue, useTransform } from 'motion/react'
 import { MoreHorizontal, Share2 } from 'lucide-react'
 import { type RepTicket } from '../data/db'
 import { revealRepTicket } from '../data/repTickets'

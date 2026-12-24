@@ -71,4 +71,4 @@
 .home-entry h2{margin:4px 0}
 .home-entry p:not(.eyebrow){color:var(--color-muted)}
 .home-entry .auth-primary{width:auto;margin:0}
-@media (prefers-reduced-motion:reduce){.training-space-switch .space-indicator{transition:none}}
+:where(:root[data-motion="reduced"]) .training-space-switch .space-indicator{transition:none}

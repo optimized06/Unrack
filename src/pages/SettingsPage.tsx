@@ -1,9 +1,11 @@
+import { setMotionPreference, useMotionPreference, type MotionPreference } from '../motionPreference'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AppNavigation } from '../components/AppNavigation'
 import { getAppearance, setAppearance, type Appearance } from '../theme/theme'
 
 export function SettingsPage() {
+  const motion = useMotionPreference()
   const [appearance, setChoice] = useState(getAppearance)
   const select = (choice: Appearance, element: HTMLButtonElement) => {
     const rect = element.getBoundingClientRect()
@@ -21,6 +23,7 @@ export function SettingsPage() {
             onClick={event => select(choice, event.currentTarget)}>{choice[0].toUpperCase() + choice.slice(1)}</button>)}
         </div>
       </section>
+      <section><p className="eyebrow">ACCESSIBILITY</p><h2>Motion</h2><p>Control interface animations and exercise GIFs.</p><div className="appearance-options" role="group" aria-label="Motion">{(['system','full','reduced'] as MotionPreference[]).map(choice => <button key={choice} aria-pressed={motion === choice} onClick={() => setMotionPreference(choice)}>{choice === 'system' ? 'System' : choice === 'full' ? 'Full motion' : 'Reduced motion'}</button>)}</div></section>
     </main><AppNavigation />
   </div>
 }

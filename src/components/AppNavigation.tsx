@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
+import { motion } from 'motion/react'
 import { NavLink } from 'react-router-dom'
 
 const items = [['Home', '/', '⌂'], ['Train', '/train', '＋'], ['Progress', '/progress', '↗'], ['Library', '/library', '▤'], ['Profile', '/profile', '○']]

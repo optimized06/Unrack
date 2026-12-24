@@ -1,6 +1,7 @@
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { AppNavigation } from '../components/AppNavigation'
 import { TrainingSpaceSwitch } from '../components/TrainingSpaceSwitch'
 import { ExerciseMedia } from '../components/ExerciseMedia'
