@@ -1,1 +1,10 @@
-UNRACK upload placeholder
+{
+  "name": "UNRACK",
+  "short_name": "UNRACK",
+  "description": "Offline-first strength training tracker",
+  "theme_color": "#F5F5F0",
+  "background_color": "#F5F5F0",
+  "display": "standalone",
+  "start_url": "/",
+  "icons": []
+}
