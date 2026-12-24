@@ -1,0 +1,7 @@
+{
+  "name": "unrack-exercise-api",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node index.js", "seed": "node seed.js", "test": "node --test" },
+  "dependencies": { "express": "^5.1.0", "pg": "^8.16.0", "cors": "^2.8.5" }
+}
