@@ -1,3 +1,4 @@
+import { isReducedMotion } from '../motionPreference'
 export type Appearance = 'dark' | 'light' | 'system'
 const key = 'unrack-appearance'
 const query = '(prefers-color-scheme: dark)'
@@ -28,7 +29,7 @@ export function setAppearance(choice: Appearance, origin?: { x: number; y: numbe
     apply(choice)
     onChange?.()
   }
-  if (!origin || matchMedia('(prefers-reduced-motion: reduce)').matches) { update(); return }
+  if (!origin || isReducedMotion()) { update(); return }
   const { x, y } = origin
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
   const clipPath = [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
