@@ -1,0 +1,17 @@
+node_modules/
+dist/
+work/
+outputs/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+coverage/
+.DS_Store
+Thumbs.db
+/vite.config.js
+/vite.config.d.ts
