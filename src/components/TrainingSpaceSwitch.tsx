@@ -1,5 +1,6 @@
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
 import { useNavigate } from 'react-router-dom'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { db, seedPrograms } from '../data/db'
 import { homeProgram } from '../data/homePrograms'
 export function TrainingSpaceSwitch({ home }: { home: boolean }) {
