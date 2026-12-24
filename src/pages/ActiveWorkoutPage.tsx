@@ -1,5 +1,6 @@
+import { useAppReducedMotion as useReducedMotion } from '../motionPreference'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Check, ChevronRight, Clock3, Pause, Trophy, X } from 'lucide-react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { db, seedExercises, type Exercise, type LoggedSet, type WorkoutRoutine, type WorkoutSession } from '../data/db'
