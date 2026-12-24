@@ -1,0 +1,71 @@
+export type LocalExerciseMedia = {
+  thumbnail: string
+  animation: string
+  sourceId: string
+  attribution: string
+  sourceUrl: string
+}
+
+const gymVisual = (sourceId: string, fileStem: string): LocalExerciseMedia => ({
+  thumbnail: `/exercises/${fileStem}.jpg`,
+  animation: `/exercises/${fileStem}.gif`,
+  sourceId,
+  attribution: '© Gym visual — gymvisual.com',
+  sourceUrl: 'https://gymvisual.com/',
+})
+
+export const localExerciseMedia: Record<string, LocalExerciseMedia> = {
+  'bench-press': gymVisual('0025', 'bench-press'),
+  'dumbbell-curl': gymVisual('0294', 'dumbbell-curl'),
+  squat: gymVisual('0043', 'squat'),
+  'push-up': gymVisual('0662', 'push-up'),
+  'dumbbell-bench-press': gymVisual('0289', 'dumbbell-bench-press'),
+  'incline-bench-press': gymVisual('0047', 'incline-bench-press'),
+  'overhead-press': gymVisual('0405', 'overhead-press'),
+  'lateral-raise': gymVisual('0334', 'lateral-raise'),
+  'cable-lateral-raise': gymVisual('0178', 'cable-lateral-raise'),
+  'cable-pushdown': gymVisual('0241', 'cable-pushdown'),
+  'overhead-tricep-extension': gymVisual('0109', 'overhead-tricep-extension'),
+  'romanian-deadlift': gymVisual('0085', 'romanian-deadlift'),
+  'lat-pulldown': gymVisual('0198', 'lat-pulldown'),
+  'pull-up': gymVisual('0652', 'pull-up'),
+  'assisted-pull-up': gymVisual('0017', 'assisted-pull-up'),
+  'shrug': gymVisual('0095', 'barbell-shrug'),
+  'leg-press': gymVisual('0739', 'leg-press'),
+  'leg-extension': gymVisual('0585', 'leg-extension'),
+  'seated-leg-curl': gymVisual('0599', 'seated-leg-curl'),
+  'calf-raise': gymVisual('1372', 'calf-raise'),
+  'goblet-squat': gymVisual('1760', 'goblet-squat'),
+  'incline-dumbbell-press': gymVisual('1283', 'incline-dumbbell-press'),
+  'machine-chest-press': gymVisual('1301', 'machine-chest-press'),
+  'pec-deck': gymVisual('0596', 'pec-deck'),
+  'cable-fly': gymVisual('0188', 'cable-fly'),
+  'parallel-bar-dip': gymVisual('0019', 'parallel-bar-dip'),
+  'seated-cable-row': gymVisual('0159', 'seated-cable-row'),
+  't-bar-row': gymVisual('0606', 't-bar-row'),
+  'single-arm-dumbbell-row': gymVisual('0292', 'single-arm-dumbbell-row'),
+  'single-arm-cable-row': gymVisual('0189', 'single-arm-cable-row'),
+  'straight-arm-pulldown': gymVisual('0238', 'straight-arm-pulldown'),
+  'reverse-pec-deck': gymVisual('0602', 'reverse-pec-deck'),
+  'chest-supported-row': gymVisual('0159', 'chest-supported-row'),
+  'ez-bar-curl': gymVisual('0023', 'ez-bar-curl'),
+  'incline-dumbbell-curl': gymVisual('0315', 'incline-dumbbell-curl'),
+  'hammer-curl': gymVisual('0165', 'hammer-curl'),
+  'plank': gymVisual('3665', 'plank'),
+  'hack-squat': gymVisual('0046', 'hack-squat'),
+  'bulgarian-split-squat': gymVisual('0987', 'bulgarian-split-squat'),
+  'lying-leg-curl': gymVisual('0586', 'lying-leg-curl'),
+  'leg-curl': gymVisual('0599', 'leg-curl'),
+  'face-pull': gymVisual('0225', 'face-pull'),
+  'dead-bug': gymVisual('0276', 'dead-bug'),
+  'band-squat': gymVisual('1004', 'band-squat'),
+  'band-squat-row': gymVisual('1003', 'band-squat-row'),
+  'band-shoulder-press': gymVisual('0997', 'band-shoulder-press'),
+  'band-reverse-fly': gymVisual('0993', 'band-reverse-fly'),
+  'band-biceps-curl': gymVisual('0968', 'band-biceps-curl'),
+  'dumbbell-romanian-deadlift': gymVisual('1459', 'dumbbell-romanian-deadlift'),
+  'mountain-climber': gymVisual('0630', 'mountain-climber'),
+  'glute-bridge': gymVisual('3013', 'glute-bridge'),
+  'walking-lunge': gymVisual('1460', 'walking-lunge'),
+  'worlds-greatest-stretch': gymVisual('1604', 'worlds-greatest-stretch'),
+}

@@ -1,0 +1,24 @@
+export type AchievementRarity = 'Common' | 'Rare' | 'Epic' | 'Legendary'
+export type Achievement = { id: string; title: string; detail: string; rarity: AchievementRarity; requirement: string; unlocked: (stats: { workouts: number; volume: number; records: number; tickets?: number; categories?: number }) => boolean }
+export const achievementRegistry: Achievement[] = [
+  { id:'first-rep', title:'First Rep', detail:'Complete a workout', rarity:'Common', requirement:'Complete 1 workout', unlocked:s => s.workouts >= 1 },
+  { id:'getting-serious', title:'Getting Serious', detail:'Build a training rhythm', rarity:'Common', requirement:'Complete 3 workouts', unlocked:s => s.workouts >= 3 },
+  { id:'heavy-metal', title:'Heavy Metal', detail:'Move serious weight', rarity:'Rare', requirement:'Lift 10,000 kg', unlocked:s => s.volume >= 10000 },
+  { id:'iron-machine', title:'Iron Machine', detail:'Keep showing up', rarity:'Rare', requirement:'Complete 10 workouts', unlocked:s => s.workouts >= 10 },
+  { id:'titan', title:'Titan', detail:'Reach the next tier', rarity:'Epic', requirement:'Lift 100,000 kg', unlocked:s => s.volume >= 100000 },
+  { id:'million-club', title:'Million Club', detail:'A mountain of volume', rarity:'Legendary', requirement:'Lift 1,000,000 kg', unlocked:s => s.volume >= 1000000 },
+  { id:'limit-breaker', title:'Limit Breaker', detail:'Set five records', rarity:'Epic', requirement:'Log 5 personal records', unlocked:s => s.records >= 5 },
+  { id:'built-different', title:'Built Different', detail:'Train beyond the ordinary', rarity:'Epic', requirement:'Complete 25 workouts', unlocked:s => s.workouts >= 25 },
+  { id:'consistency', title:'Consistency', detail:'Make training a habit', rarity:'Rare', requirement:'Complete 20 workouts', unlocked:s => s.workouts >= 20 },
+  { id:'split-complete', title:'Split Complete', detail:'Finish a complete session', rarity:'Common', requirement:'Complete 1 workout', unlocked:s => s.workouts >= 1 },
+  { id:'first-cut', title:'First Cut', detail:'Collect your first Rep Ticket', rarity:'Common', requirement:'Collect 1 ticket', unlocked:s => (s.tickets ?? 0) >= 1 },
+  { id:'ticket-collector', title:'Ticket Collector', detail:'Keep the collection growing', rarity:'Rare', requirement:'Collect 10 tickets', unlocked:s => (s.tickets ?? 0) >= 10 },
+  { id:'the-regular', title:'The Regular', detail:'Twenty-five sessions in the collection', rarity:'Rare', requirement:'Collect 25 tickets', unlocked:s => (s.tickets ?? 0) >= 25 },
+  { id:'dedicated', title:'Dedicated', detail:'Fifty workouts, each one earned', rarity:'Epic', requirement:'Collect 50 tickets', unlocked:s => (s.tickets ?? 0) >= 50 },
+  { id:'century-club', title:'Century Club', detail:'One hundred tickets collected', rarity:'Legendary', requirement:'Collect 100 tickets', unlocked:s => (s.tickets ?? 0) >= 100 },
+  { id:'the-archivist', title:'The Archivist', detail:'Discover every ticket category', rarity:'Epic', requirement:'Discover all 6 categories', unlocked:s => (s.categories ?? 0) >= 6 },
+  { id:'legacy', title:'Legacy', detail:'A record of 365 completed workouts', rarity:'Legendary', requirement:'Collect 365 tickets', unlocked:s => (s.tickets ?? 0) >= 365 },
+
+]
+const rarityColor: Record<AchievementRarity, string> = { Common:'#A1A1AA', Rare:'#67E8F9', Epic:'#C084FC', Legendary:'#D4FA52' }
+export function AchievementArtwork({ achievement, locked = false }: { achievement: Pick<Achievement, 'title' | 'rarity' | 'id'>; locked?: boolean }) { const color = locked ? '#3a3a3a' : rarityColor[achievement.rarity]; const id = achievement.id; return <svg className="achievement-artwork" viewBox="0 0 120 140" role="img" aria-label={`${achievement.title} ${locked ? 'locked' : 'unlocked'}`}><defs><linearGradient id={`metal-${id}`} x1="0" x2="1"><stop stopColor="#111"/><stop offset=".45" stopColor={color}/><stop offset=".7" stopColor="#fff" stopOpacity=".5"/><stop offset="1" stopColor="#111"/></linearGradient></defs><path d="M35 98 20 130h80L85 98" fill="#111" stroke={color} strokeWidth="3"/>{id.includes('bolt') ? <path d="m67 12-30 57h20l-14 48 40-67H61Z" fill={`url(#metal-${id})`} /> : id.includes('crown') ? <path d="m24 82 8-54 28 25 30-25 6 54Z" fill={`url(#metal-${id})`} stroke={color} strokeWidth="3"/> : id.includes('flame') ? <path d="M60 16c18 21 29 34 25 58-3 21-17 37-25 42-13-6-26-20-27-40-1-16 9-28 18-37-1 15 4 21 9 26 5-17 1-28 0-49Z" fill={`url(#metal-${id})`} stroke={color} strokeWidth="3"/> : id.includes('dumbbell') || id.includes('heavy') ? <><path d="M25 48h70v10H25Z" fill={`url(#metal-${id})`}/><path d="M18 34h15v38H18zM87 34h15v38H87z" fill={`url(#metal-${id})`} stroke={color} strokeWidth="2"/></> : <><circle cx="60" cy="58" r="39" fill="#151515" stroke={color} strokeWidth="4"/><circle cx="60" cy="58" r="31" fill={locked ? '#202020' : `url(#metal-${id})`}/><path d="M60 34 67 51l18 2-14 12 4 18-15-9-15 9 4-18-14-12 18-2Z" fill={locked ? '#555' : '#0c0c0c'}/></>}</svg> }

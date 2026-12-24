@@ -1,0 +1,9 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import type { Exercise, LoggedSet, WorkoutSession } from './db'
+
+export const comparableWeight = (set: LoggedSet, exercise: Exercise) => exercise.trackingType === 'weight-reps' && typeof set.weight === 'number' && typeof set.reps === 'number' ? set.weight * set.reps : 0
+export const volumeForSets = (sets: LoggedSet[], exercise: Exercise) => sets.filter(set => set.completed).reduce((total, set) => total + comparableWeight(set, exercise), 0)
+export const estimateOneRepMax = (weight: number, reps: number) => reps <= 0 ? 0 : reps === 1 ? weight : weight * (1 + reps / 30)
+export const bestWorkingSet = (sets: LoggedSet[], exercise: Exercise) => sets.filter(set => set.completed && set.setType !== 'warm-up' && typeof set.weight === 'number' && typeof set.reps === 'number').sort((a, b) => estimateOneRepMax(b.weight!, b.reps!) - estimateOneRepMax(a.weight!, a.reps!))[0]
+export function summarizeExercise(exercise: Exercise, sets: LoggedSet[], sessions: WorkoutSession[]) { const relevant = sets.filter(set => set.exerciseId === exercise.id && set.completed); const best = bestWorkingSet(relevant, exercise); const sessionIds = new Set(relevant.map(set => set.sessionId)); return { maxWeight: relevant.reduce((max, set) => Math.max(max, set.weight ?? 0), 0), volume: volumeForSets(relevant, exercise), sets: relevant.length, reps: relevant.reduce((total, set) => total + (set.reps ?? 0), 0), sessions: sessionIds.size, best, first: relevant.length ? Math.min(...relevant.map(set => set.createdAt)) : null, latest: relevant.length ? Math.max(...relevant.map(set => set.createdAt)) : null, sessionRecords: sessions.filter(session => sessionIds.has(session.id)) } }
+export const inRange = (timestamp: number, range: '1 month' | '3 months' | '6 months' | '1 year' | 'all') => range === 'all' || timestamp >= Date.now() - ({ '1 month': 30, '3 months': 90, '6 months': 180, '1 year': 365 }[range] * 86400000)
