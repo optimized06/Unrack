@@ -1,4 +1,6 @@
-export const avatarNames = ['Apex','Monolith','Vector','Forge','Helix','Sentinel','Vanguard','Obsidian','Kinetic','Atlas','Cipher','Titan']\n\nexport const avatarColors = ['#D4FA52','#FAFAFA','#A1A1AA','#F97316','#67E8F9','#F472B6','#FACC15','#60A5FA','#34D399','#FB7185','#C4B5FD','#F5D0FE']
+export const avatarNames = ['Apex','Monolith','Vector','Forge','Helix','Sentinel','Vanguard','Obsidian','Kinetic','Atlas','Cipher','Titan']
+
+export const avatarColors = ['#D4FA52','#FAFAFA','#A1A1AA','#F97316','#67E8F9','#F472B6','#FACC15','#60A5FA','#34D399','#FB7185','#C4B5FD','#F5D0FE']
 
 export function AthleteAvatar({ index, custom, size = 112 }: { index: number; custom?: string; size?: number }) {
   if (custom) return <img className="profile-avatar-image" src={custom} alt="Custom profile" style={{ width:size, height:size }} />
