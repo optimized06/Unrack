@@ -167,6 +167,8 @@ button { font: inherit; }
 .launch-mark { width:clamp(52px,10vw,84px);height:auto;margin:0 auto 2px;transform-origin:center; }
 .home-next-workout .ui-button-primary { transition:transform 180ms cubic-bezier(.23,1,.32,1),filter 180ms ease; }
 .home-next-workout .ui-button-primary:active { transform:scale(.97);filter:brightness(1.08); }
+.ui-button-primary,.button-primary,.summary-home,.profile-save,.confirm-primary,.unlock-continue,.complete-exercise-button { transition:transform 180ms cubic-bezier(.23,1,.32,1),filter 180ms ease,box-shadow 180ms ease; }
+.ui-button-primary:active,.button-primary:active,.summary-home:active,.profile-save:active,.confirm-primary:active,.unlock-continue:active,.complete-exercise-button:active { transform:scale(.97);filter:brightness(1.08);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-lime) 30%,transparent); }
 .home-next-workout { view-transition-name: workout-card; }
 .active-exercise-heading { view-transition-name: workout-card; }
 ::view-transition-old(workout-card) { animation: workout-card-out 420ms cubic-bezier(.23,1,.32,1) both; }
