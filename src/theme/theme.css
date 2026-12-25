@@ -90,3 +90,8 @@ html[data-theme="light"] .ring-track { stroke:var(--color-border) }
 .avatar-grid button { position:relative;transition:transform .2s ease,border-color .2s ease }
 .avatar-grid button:hover,.avatar-grid button:focus-visible { transform:translateY(-2px);border-color:var(--color-lime) }
 
+
+.avatar-grid button { min-height:126px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#111;border-color:#2e2e2e }
+.avatar-grid button small { color:var(--color-muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase }
+.avatar-grid button:focus-visible,.avatar-grid button:hover { background:#191919;box-shadow:0 0 0 2px var(--color-lime) }
+
