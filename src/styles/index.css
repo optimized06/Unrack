@@ -111,3 +111,7 @@ button { font: inherit; }
 .day-editor:not(.is-editing) .routine-row { min-height:92px }
 .day-editor:not(.is-editing) .add-exercise-button { display:none }
 .edit-workout-button { min-height:44px;padding:0 18px;border:1px solid var(--color-border);background:transparent;color:var(--color-paper);cursor:pointer }
+
+.active-workout-page input { font-size:16px; min-width:0 }
+.active-content { padding-bottom:max(110px, calc(110px + env(safe-area-inset-bottom)) ); overflow-x:hidden }
+.set-row { min-width:0 }
