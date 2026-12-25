@@ -55,7 +55,7 @@ export function AuthExperience({ initial, children }: { initial: LocalProfile | 
       setBusy(true); setError('')
       const next = await auth.signIn(id)
       // Reload clears in-memory workout state when changing databases.
-      window.location.assign(next === 'guest' || next.onboarding.completed ? '/' : '/onboarding')
+      window.location.assign(next === 'guest' ? '/onboarding' : (next.onboarding.completed ? '/' : '/onboarding'))
     } catch { setError('Could not open this local profile.'); setBusy(false) }
   }
   const showSwitch = async () => {
