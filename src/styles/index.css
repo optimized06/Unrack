@@ -167,6 +167,13 @@ button { font: inherit; }
 .launch-mark { width:clamp(52px,10vw,84px);height:auto;margin:0 auto 2px;transform-origin:center; }
 .home-next-workout .ui-button-primary { transition:transform 180ms cubic-bezier(.23,1,.32,1),filter 180ms ease; }
 .home-next-workout .ui-button-primary:active { transform:scale(.97);filter:brightness(1.08); }
+.home-next-workout { view-transition-name: workout-card; }
+.active-exercise-heading { view-transition-name: workout-card; }
+::view-transition-old(workout-card) { animation: workout-card-out 420ms cubic-bezier(.23,1,.32,1) both; }
+::view-transition-new(workout-card) { animation: workout-card-in 420ms cubic-bezier(.23,1,.32,1) both; }
+@keyframes workout-card-out { to { transform:scale(1.06);opacity:0; } }
+@keyframes workout-card-in { from { transform:scale(.94);clip-path:circle(18% at 50% 18%);opacity:.35; } to { transform:scale(1);clip-path:circle(150% at 50% 50%);opacity:1; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(workout-card),::view-transition-new(workout-card) { animation:none; } }
 .rest-timer:before { content:'';width:28px;height:28px;flex:none;border:3px solid rgba(16,16,16,.2);border-top-color:var(--on-accent);border-radius:50%;animation:rest-spin 1s linear infinite; }
 .rest-timer button { min-height:44px; }
 @keyframes rest-spin { to { transform:rotate(360deg) } }
