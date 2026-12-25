@@ -138,3 +138,8 @@ button { font: inherit; }
 .progress-chart-metrics span { display:block;color:var(--color-muted);font-size:9px;letter-spacing:.14em }
 .progress-chart-metrics strong { display:block;margin-top:6px;font-size:24px;color:var(--color-paper);font-variant-numeric:tabular-nums }
 @media (max-width:700px) { .progress-chart-metrics strong { font-size:20px } .progress-chart-metrics div { padding:10px 8px } }
+
+/* Active workout theme overrides */
+.active-workout-page .active-header { background:color-mix(in srgb,var(--color-ink) 94%,transparent) }
+.active-workout-page .completion-overlay,.active-workout-page .confirm-overlay { background:color-mix(in srgb,var(--color-ink) 97%,transparent) }
+
