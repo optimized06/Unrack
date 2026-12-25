@@ -107,3 +107,7 @@ button { font: inherit; }
  .home-exercise-preview { display:grid;gap:8px;margin:16px 0 20px;max-width:360px }
  .home-exercise-preview span { display:flex;align-items:center;gap:10px;color:var(--color-muted);font-size:14px;line-height:1.35 }
  .home-exercise-preview span::before { content:'';width:5px;height:5px;flex:0 0 5px;background:var(--color-lime);border-radius:50% }
+.day-editor:not(.is-editing) .routine-fields,.day-editor:not(.is-editing) .routine-actions,.day-editor:not(.is-editing) .exercise-history { display:none }
+.day-editor:not(.is-editing) .routine-row { min-height:92px }
+.day-editor:not(.is-editing) .add-exercise-button { display:none }
+.edit-workout-button { min-height:44px;padding:0 18px;border:1px solid var(--color-border);background:transparent;color:var(--color-paper);cursor:pointer }
