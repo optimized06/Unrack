@@ -27,7 +27,8 @@ export function ProfilePage() {
   const [personalRecords, setPersonalRecords] = useState(0)
   const [editOpen, setEditOpen] = useState(false)
   const [avatarOpen, setAvatarOpen] = useState(false)
-  const [form, setForm] = useState<Partial<UserPreference>>({})\n  const [ticketFilter, setTicketFilter] = useState('all')
+  const [form, setForm] = useState<Partial<UserPreference>>({})
+  const [ticketFilter, setTicketFilter] = useState('all')
   const [appearance, setChoice] = useState(getAppearance)
   const selectAppearance = (choice: Appearance, element: HTMLButtonElement) => {
     const rect = element.getBoundingClientRect()
