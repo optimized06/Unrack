@@ -125,5 +125,8 @@ button { font: inherit; }
 .progress-chart-head h2 { margin:4px 0 0;font-size:28px }
 .progress-chart-head select { background:var(--color-surface);color:var(--color-paper);border:1px solid var(--color-border);padding:10px;font-size:16px }
 .progress-chart { margin-top:18px;min-height:260px }
+.progress-chart-section { border-color:var(--color-border);background:var(--color-surface);border-radius:2px }
+.progress-chart-head select { max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
+@media (max-width:700px) { .progress-content { padding:24px 16px 100px } .progress-chart-section { padding:16px 12px } .progress-chart-head { align-items:flex-start;flex-direction:column;gap:12px } .progress-chart-head h2 { font-size:24px } .progress-chart-head select { max-width:100%;width:100%;min-height:44px } .progress-chart { min-height:210px;margin:10px -6px 0 } }
 .progress-exercises { display:none }
 .progress-share-icon { display:grid;place-items:center;width:36px;height:36px;color:var(--color-paper);border:1px solid var(--color-border) }
