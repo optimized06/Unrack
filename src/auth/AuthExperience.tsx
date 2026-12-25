@@ -89,9 +89,8 @@ export function AuthExperience({ initial, children }: { initial: LocalProfile | 
           <p className="eyebrow">YOUR TRAINING SPACE</p>
           <div className="auth-title-mask"><motion.h1 initial={{ y: reduce ? 0 : '100%' }} animate={{ y: 0 }} transition={{ duration: .4, ease: [0.23, 1, 0.32, 1] }}>Earn every<br /><em>rep.</em></motion.h1></div>
           <p>Continue as a guest to personalize training and save your workouts on this device. An optional named profile has its own separate history.</p>
-          <button className="auth-primary" onClick={() => setMode('register')}>Create local profile ↗</button>
+          <button className="auth-primary" disabled={busy} onClick={() => void enter(null)}>Continue as guest</button>
           <button className="auth-secondary" onClick={() => void showSwitch()}>Choose existing profile</button>
-          <button className="auth-secondary" disabled={busy} onClick={() => void enter(null)}>Continue as guest</button>
           {profile && <button className="auth-secondary" onClick={() => { setSwitching(false); window.history.replaceState(null, '', '/') }}>Return to training</button>}
           {profile && <button className="auth-secondary" onClick={() => void logout()}>Log out</button>}
         </>}
