@@ -135,6 +135,9 @@ button { font: inherit; }
 
 /* Mobile ergonomics: keep controls reachable without changing the desktop composition. */
 @media (max-width:700px) {
+  .animation-controls,.active-header { backdrop-filter:none;-webkit-backdrop-filter:none; }
+  .exercise-svg .muscle-primary,.exercise-svg .equipment { filter:none; }
+  .exercise-animation,.local-exercise-media { contain:layout paint; }
   .app-page { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
   .app-header { min-height:72px;height:auto;padding-top:max(12px, env(safe-area-inset-top)); }
   .app-nav { min-height:70px;padding-bottom:max(10px, env(safe-area-inset-bottom)); }

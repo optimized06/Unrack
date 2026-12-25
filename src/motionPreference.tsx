@@ -24,7 +24,9 @@ function sync() {
 export function initializeMotion() {
   if (initialized) return
   initialized = true
-  matchMedia(query).addEventListener('change', sync)
+  const media = matchMedia(query)
+  if (typeof media.addEventListener === 'function') media.addEventListener('change', sync)
+  else media.addListener(sync)
   window.addEventListener('storage', event => { if (event.key === key) sync() })
   sync()
 }
