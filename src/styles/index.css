@@ -119,3 +119,11 @@ button { font: inherit; }
 .picker-search input { font-size:16px }
 .exercise-picker-sheet { padding-bottom:max(18px, env(safe-area-inset-bottom)) }
 .picker-confirm { position:sticky;bottom:0 }
+
+.progress-chart-section { border:1px solid var(--color-border);padding:20px;margin-bottom:28px }
+.progress-chart-head { display:flex;justify-content:space-between;align-items:end;gap:16px }
+.progress-chart-head h2 { margin:4px 0 0;font-size:28px }
+.progress-chart-head select { background:var(--color-surface);color:var(--color-paper);border:1px solid var(--color-border);padding:10px;font-size:16px }
+.progress-chart { margin-top:18px;min-height:260px }
+.progress-exercises { display:none }
+.progress-share-icon { display:grid;place-items:center;width:36px;height:36px;color:var(--color-paper);border:1px solid var(--color-border) }
