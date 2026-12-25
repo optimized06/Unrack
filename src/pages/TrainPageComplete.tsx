@@ -27,7 +27,8 @@ export function TrainPageComplete() {
   const [pickerOpen, setPickerOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [muscle, setMuscle] = useState('All')
-  const [saved, setSaved] = useState(false)\n  const [editing, setEditing] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [editing, setEditing] = useState(false)
   const started = false
   const [replacementId, setReplacementId] = useState<string | null>(null)
   const [exerciseHistory, setExerciseHistory] = useState<Map<string, { sets: LoggedSet[]; reps: number }>>(new Map())
