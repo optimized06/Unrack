@@ -165,6 +165,8 @@ button { font: inherit; }
 }
 
 .launch-mark { width:clamp(52px,10vw,84px);height:auto;margin:0 auto 2px;transform-origin:center; }
+.home-next-workout .ui-button-primary { transition:transform 180ms cubic-bezier(.23,1,.32,1),filter 180ms ease; }
+.home-next-workout .ui-button-primary:active { transform:scale(.97);filter:brightness(1.08); }
 .rest-timer:before { content:'';width:28px;height:28px;flex:none;border:3px solid rgba(16,16,16,.2);border-top-color:var(--on-accent);border-radius:50%;animation:rest-spin 1s linear infinite; }
 .rest-timer button { min-height:44px; }
 @keyframes rest-spin { to { transform:rotate(360deg) } }
