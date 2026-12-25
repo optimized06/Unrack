@@ -115,3 +115,7 @@ button { font: inherit; }
 .active-workout-page input { font-size:16px; min-width:0 }
 .active-content { padding-bottom:max(110px, calc(110px + env(safe-area-inset-bottom)) ); overflow-x:hidden }
 .set-row { min-width:0 }
+
+.picker-search input { font-size:16px }
+.exercise-picker-sheet { padding-bottom:max(18px, env(safe-area-inset-bottom)) }
+.picker-confirm { position:sticky;bottom:0 }
