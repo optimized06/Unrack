@@ -46,6 +46,10 @@ html[data-theme="light"] .achievement:not(.is-unlocked) { opacity:1;color:var(--
 .profile-actions > :is(button,a):focus-visible { outline:2px solid var(--accent-text);outline-offset:3px }
 .profile-logout { background:#b42318!important;color:#fff!important;border-color:#b42318!important }
 .profile-theme-toggle { display:inline-flex;align-items:center;gap:8px;text-transform:capitalize }
+.profile-header-tools { display:flex;align-items:center;gap:8px;margin-left:auto }
+.profile-header-icon { width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--color-border);background:transparent;color:var(--color-paper);cursor:pointer }
+.profile-header-icon:hover { border-color:var(--color-lime);color:var(--color-lime) }
+.profile-header-icon span { display:grid;place-items:center }
 .ticket-showcase-note { color:var(--color-muted);font-size:14px;line-height:1.5;margin:8px 0 16px }
 .ticket-collection-head { display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,210px) auto;align-items:center;gap:20px }
 .ticket-collection-head .eyebrow { margin-bottom:12px }
