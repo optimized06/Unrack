@@ -133,6 +133,37 @@ button { font: inherit; }
 .progress-exercises { display:none }
 .progress-share-icon { display:grid;place-items:center;width:36px;height:36px;color:var(--color-paper);border:1px solid var(--color-border) }
 
+/* Mobile ergonomics: keep controls reachable without changing the desktop composition. */
+@media (max-width:700px) {
+  .app-page { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
+  .app-header { min-height:72px;height:auto;padding-top:max(12px, env(safe-area-inset-top)); }
+  .app-nav { min-height:70px;padding-bottom:max(10px, env(safe-area-inset-bottom)); }
+  .progress-share-icon { width:44px;height:44px; }
+  .progress-content,.home-content,.train-content,.library-content,.profile-content,.settings-page { max-width:100%;min-width:0; }
+  .progress-chart-section,.progress-chart { min-width:0; }
+  .progress-chart-head select { width:100%;min-height:44px;font-size:16px; }
+  .bottom-sheet,.exercise-picker-sheet,.avatar-sheet { max-height:calc(100svh - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(24px, env(safe-area-inset-bottom)); }
+  .sheet-heading button,.avatar-sheet button[aria-label*="Close"],.exercise-picker-sheet button[aria-label*="Close"] { min-width:44px;min-height:44px; }
+  .active-workout-page button,.active-workout-page input,.active-workout-page select { min-height:44px; }
+  .active-workout-page input { font-size:16px; }
+  .active-content { padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right)); }
+  .set-row { grid-template-columns:32px minmax(0,1fr) minmax(0,1fr) 44px;gap:8px; }
+  .set-row input { width:100%;min-width:0; }
+  .home-exercise-preview { min-width:0; }
+  .home-exercise-preview span { min-width:0;overflow-wrap:anywhere; }
+}
+
+@media (max-width:360px) {
+  .app-header { padding-left:14px;padding-right:14px;gap:12px; }
+  .app-wordmark { letter-spacing:.16em; }
+  .nav-link { font-size:9px; }
+  .set-row { grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 44px;gap:5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-page *, .app-page *::before, .app-page *::after { scroll-behavior:auto !important; }
+}
+
 .progress-chart-metrics { display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--color-border);margin:20px 0 8px }
 .progress-chart-metrics div { background:var(--color-surface);padding:12px }
 .progress-chart-metrics span { display:block;color:var(--color-muted);font-size:9px;letter-spacing:.14em }

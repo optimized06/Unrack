@@ -62,7 +62,9 @@
   .studio-preview { max-width:560px;width:100%;margin:auto }
 }
 @media(max-width:480px) {
-  .share-studio { padding-left:12px;padding-right:12px }
+  .share-studio { width:100%;max-width:100%;box-sizing:border-box;overflow-x:hidden;padding-left:12px;padding-right:12px }
+  .share-studio .studio-layout,.share-studio .studio-control-section { min-width:0;max-width:100%;box-sizing:border-box }
+  .share-studio .studio-category-options { min-width:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px }
   .studio-preview { padding:12px }
   .poster-mask { max-width:300px }
 }
